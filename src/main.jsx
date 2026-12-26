@@ -176,7 +176,7 @@ function App() {
     } catch (error) {
       setVisionStatus(''); setCvError(error.message || 'OpenCV operation failed.');
     } finally {
-      src?.delete(); grayMat?.delete(); edges?.delete(); hierarchy?.delete(); contours?.delete(); classifier?.delete(); faces?.delete(); hog?.delete(); found?.delete(); weights?.delete();
+      src?.delete(); grayMat?.delete(); edges?.delete(); hierarchy?.delete(); contours?.delete(); classifier?.delete(); faces?.delete();
     }
   };
   const rows = tab === 'rgb' ? rgb : gray;
