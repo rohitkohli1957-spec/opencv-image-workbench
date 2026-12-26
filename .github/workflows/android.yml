@@ -15,7 +15,8 @@ jobs:
         with:
           node-version: '22'
           cache: npm
-      - run: npm ci
+      - name: Install browser build dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund || npm install --ignore-scripts --no-audit --no-fund
       - run: npm run build
       - uses: actions/setup-java@v4
         with:
@@ -30,7 +31,7 @@ jobs:
           flutter create --platforms=android --org com.pixellab --project-name pixellab_mobile /tmp/pixellab_scaffold
           cp -r /tmp/pixellab_scaffold/android mobile/
           cp /tmp/pixellab_scaffold/.metadata mobile/
-          mkdir -p mobile/assets/web
+          mkdir -p mobile/assets/web/assets
           cp -r dist/. mobile/assets/web/
           python3 - <<'PY'
           from pathlib import Path
